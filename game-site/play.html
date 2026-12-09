@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>游戏中</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #0B0E14; overflow: hidden; }
+  /* 游戏画布占满窗口 */
+  #gameFrame { width: 100%; height: 100%; border: 0; display: block; }
+  /* 加载提示 */
+  #loading {
+    position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
+    color: #9BA7BD; font: 14px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+    background: #0B0E14; z-index: 1; transition: opacity .3s;
+  }
+  #loading.hide { opacity: 0; pointer-events: none; }
+  a:focus-visible { outline: 2px solid #7C9CFF; outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) {
+    #loading { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<div id="loading" role="status" aria-live="polite">游戏加载中…</div>
+<iframe id="gameFrame" title="游戏试玩画面" allowfullscreen="true"></iframe>
+
+<script>
+  // 游戏路径映射：想加新游戏，在这里加一行即可，例如 game4: 'games/game4/index.html'
+  var GAMES = {
+    game1: 'games/game1/index.html',
+    game2: 'games/game2/index.html',
+    game3: 'games/game3/index.html'
+  };
+
+  var params = new URLSearchParams(location.search);
+  var key = params.get('g');
+  var frame = document.getElementById('gameFrame');
+  var loading = document.getElementById('loading');
+
+  if (!key || !GAMES[key]) {
+    document.body.innerHTML = '<div style="color:#F0F4FA;font:16px sans-serif;padding:40px;text-align:center">' +
+      '没有找到这个游戏。<br><br><a href="index.html" style="color:#7C9CFF">← 返回作品集</a></div>';
+  } else {
+    frame.src = GAMES[key];
+    // 游戏页面加载完成后，注入返回按钮（同源页面可以直接操作）
+    frame.addEventListener('load', function () {
+      try {
+        var doc = frame.contentDocument;
+        if (doc && doc.body && !doc.getElementById('__backBtnInjected')) {
+          var marker = doc.createElement('div');
+          marker.id = '__backBtnInjected';
+          doc.body.appendChild(marker);
+
+          var script = doc.createElement('script');
+          script.src = '../back-button.js'; // 相对游戏页路径：games/gameX/ 的上一级即 games/
+          doc.body.appendChild(script);
+        }
+        loading.classList.add('hide');
+      } catch (e) {
+        // 万一跨域或注入失败，隐藏提示即可，游戏本身仍可玩
+        loading.classList.add('hide');
+      }
+    });
+  }
+</script>
+
+</body>
+</html>

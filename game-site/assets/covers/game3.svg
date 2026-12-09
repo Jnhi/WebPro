@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="270" viewBox="0 0 480 270">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f97316"/>
+      <stop offset="1" stop-color="#fbbf24"/>
+    </linearGradient>
+  </defs>
+  <rect width="480" height="270" fill="url(#g)"/>
+  <text x="240" y="135" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="30" font-weight="bold">游戏三截图</text>
+  <text x="240" y="170" text-anchor="middle" fill="#ffffff" fill-opacity="0.75" font-family="sans-serif" font-size="15">16:9 图片 · 直接替换这个文件</text>
+</svg>
